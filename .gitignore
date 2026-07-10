@@ -1,0 +1,23 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# macOS
+.DS_Store
+
+# Compiled class files
+*.class
+
+# Maven (if added later)
+target/
+
+# VSCode
+.vscode/
+
+# Compiled JAR
+*.jar
+*.war
+*.nar
