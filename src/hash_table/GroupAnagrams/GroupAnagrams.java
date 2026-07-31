@@ -43,7 +43,12 @@ class GroupAnagrams {
             char[] chars = s.toCharArray();
             // s='eat' 时 chars = ['e', 'a', 't']
             Arrays.sort(chars);
+            // {'a', 'e', 't'}
             String key = new String(chars);
+            /* 把字符数组 chars 转成一个新的字符串对象
+               注意：chars.toString() 返回的不是 "aet"，而是类似 "[C@15db9742" 这样的内存地址字符串。
+            */
+
 
             /*
             * map.computeIfAbsent(key, 函数)
