@@ -11,6 +11,21 @@ import java.util.*;
  * - 无序：遍历顺序不保证，与插入顺序无关
  * - 允许一个 null key 和多个 null value
  * - 刷题统一用 HashMap，需要保序用 LinkedHashMap
+ *
+ * 索引：
+ * 1. 高频 API：创建与增删改查（put / get / getOrDefault / remove / containsKey）
+ * 2. 高频 API：遍历（entrySet / keySet / values）
+ * 3. 高频 API：merge / computeIfAbsent
+ * 4. 经典套路：计数（频率统计）
+ * 5. 经典套路：两数之和（边查边存）
+ * 6. 经典套路：记录已见（找重复并记录位置）
+ * 7. 经典套路：分组统计（key 相同归类）
+ * 8. 经典套路：按 value 排序（TopK / 求最值）
+ * 9. 面试坑：get 返回 null 的歧义
+ * 10. 面试坑：自动拆箱 NPE
+ * 11. 面试坑：遍历时修改结构（ConcurrentModificationException）
+ * 12. 面试坑：可变对象做 key / 自定义 key 重写 equals + hashCode
+ * 13. 面试坑：HashMap 无序，用 LinkedHashMap 保序
  */
 public class HashMapExample {
     public static void main(String[] args) {

@@ -12,6 +12,19 @@ import java.util.*;
  * - 不允许重复元素，只允许一个 null
  * - 场景：去重、判断存在、记录访问过
  * - 需要保序 / 有序：LinkedHashSet（插入序）、TreeSet（排序序）
+ *
+ * 索引：
+ * 1. 高频 API：创建与增删查（add 返回值 / contains / remove）
+ * 2. 高频 API：集合运算（交集 / 并集 / 差集）
+ * 3. 高频 API：遍历
+ * 4. 经典套路：去重
+ * 5. 经典套路：判断存在（两数之和只判存在）
+ * 6. 经典套路：记录已访问（环检测 / 重复检测）
+ * 7. 经典套路：找第一个重复元素（add 返回值判断）
+ * 8. 经典套路：Set 与 List 转换（保序去重用 LinkedHashSet）
+ * 9. 面试坑：无序 / 无下标访问
+ * 10. 面试坑：自定义对象重写 equals + hashCode
+ * 11. 面试坑：集合运算修改原集合 / 可变对象修改后 contains 失效
  */
 public class HashSetExample {
     public static void main(String[] args) {

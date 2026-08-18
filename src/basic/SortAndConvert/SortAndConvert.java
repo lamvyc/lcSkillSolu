@@ -2,6 +2,19 @@ package basic.SortAndConvert;
 
 import java.util.*;
 
+/**
+ * 排序与转换 刷题速查
+ *
+ * 索引：
+ * 1. List 排序（Collections.sort / list.sort）
+ * 2. 降序（Comparator.comparingInt/reverseOrder）
+ * 3. 自定义对象排序
+ * 4. List 去重（HashSet 无序 / LinkedHashSet 保序）
+ * 5. List / Set / Array 互转
+ * 6. 集合常用操作（reverse / swap）
+ * 7. 数组比较（Arrays.equals）
+ * 8. 面试坑：int[] 不能 lambda 自定义排序
+ */
 public class SortAndConvert {
     public static void main(String[] args) {
         // =========================
@@ -13,8 +26,8 @@ public class SortAndConvert {
         System.out.println("升序: " + list);
         // 输出：升序: [1,1,3,4,5]
 
-        // 降序
-        Collections.sort(list, (a, b) -> Integer.compare(b, a));
+        // 降序（用 reverseOrder 避免 lambda 手写）
+        list.sort(Comparator.reverseOrder());
         System.out.println("降序: " + list);
         // 输出：降序: [5,4,3,1,1]
 
@@ -47,8 +60,8 @@ public class SortAndConvert {
         users.add(new User("Tom", 20));
         users.add(new User("Jack", 18));
         users.add(new User("Bob", 25));
-        // 按年龄升序
-        users.sort((a, b) -> Integer.compare(a.age, b.age));
+        // 按年龄升序（comparingInt 简洁写法）
+        users.sort(Comparator.comparingInt(u -> u.age));
         System.out.println("年龄排序: " + users);
         // 输出：年龄排序:[Jack:18,Tom:20,Bob:25]
 
@@ -110,5 +123,18 @@ public class SortAndConvert {
         System.out.println("数组比较:" + Arrays.equals(a1, a2));
         // 输出：数组比较:true
         // 注意：a1.equals(a2) 比较的是地址，不是内容
+
+        // =========================
+        // 8. 面试坑：int[] 不能 lambda 自定义排序
+        // =========================
+        // int[] intArr = {3, 1, 2};
+        // Arrays.sort(intArr, (a, b) -> b - a);   // 编译错误！
+        // int[] 只能用 Arrays.sort(intArr) 全序升序
+        // 需要自定义排序：先转 Integer[]（或用 List<Integer>）
+        int[] intArr = {3, 1, 2};
+        Integer[] boxed = Arrays.stream(intArr).boxed().toArray(Integer[]::new);
+        Arrays.sort(boxed, Comparator.reverseOrder());
+        System.out.println("int[]转Integer[]降序: " + Arrays.toString(boxed));
+        // 输出：int[]转Integer[]降序: [3, 2, 1]
     }
 }
