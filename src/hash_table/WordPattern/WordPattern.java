@@ -38,6 +38,16 @@ public class WordPattern {
      * 用 Map&lt;Character, String&gt; 记录 pattern 字符到单词的映射，
      * 再用 Set&lt;String&gt; 记录已被映射过的单词，防止多个字符映射到同一个单词（多对一）。
      * </p>
+     * <p>
+     * 题目要求：
+     * 字符和单词必须保持一一对应（也是题目核心）
+     * 一一对应怎么被破坏？
+     * a → dog
+     * a → cat
+     * 或者
+     * a → dog
+     * b → dog
+     * </p>
      *
      * @param pattern 规律字符串
      * @param s       待判断的字符串
@@ -62,12 +72,21 @@ public class WordPattern {
             String word = words[i];
 
             if (map.containsKey(ch)) {
-                // 该字符之前映射的单词必须还是当前单词
+                /* 
+                该字符之前映射的单词必须还是当前单词 
+                    比如=>
+                    pattern = "aba"
+                          s = "dog cat fish"
+                */
                 if (!map.get(ch).equals(word)) {
                     return false;
                 }
             } else {
-                // 该单词已被其他字符映射过，说明多对一，不匹配
+                /* 该单词已被其他字符映射过，说明多对一，不匹配
+                   比如=>
+                   pattern = "ab"
+                       s   = "dog dog"
+                */
                 if (usedWords.contains(word)) {
                     return false;
                 }
@@ -112,3 +131,28 @@ public class WordPattern {
         // 期望输出: true
     }
 }
+
+
+/**
+ * Java 有 8 个基本类型：
+ * byte
+ * short
+ * int
+ * long
+ * float
+ * double
+ * char
+ * boolean
+ * 而 Character 是 char 对应的包装类：
+ * char       → Character
+ * int        → Integer
+ * boolean    → Boolean
+ * double     → Double
+ * Map<K, V>这里的 K 和 V 必须是引用类型，不能直接使用基本类型。
+ * 
+ * 为什么 pattern.charAt(i)，不能 pattern[i]？
+ * 因为Java 的 String 不是数组。它是一个 String 对象。
+ * String -> 字符串对象 -> 使用它提供的方法 -> charAt()
+ * 单引号 ' ' 通常表示 char，双引号 " " 表示 String。
+ * 字符（Character）是文本中的单个元素，例如 a、我、1、@；多个字符按顺序组成字符串（String）。
+*/
