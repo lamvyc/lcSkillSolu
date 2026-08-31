@@ -57,6 +57,9 @@ public class ContainsDuplicate {
         Set<Integer> set = new HashSet<>();
 
         // 边遍历边 add，add 返回 false 说明该元素已存在，即出现重复
+        // 具体规则：
+        // 返回 true：当集合中不存在该元素时，成功添加，返回 true。
+        // 返回 false：当集合中已经存在该元素时（根据 equals 和 hashCode 判断），添加失败，返回 false。
         for (int num : nums) {
             if (!set.add(num)) {
                 return true;
